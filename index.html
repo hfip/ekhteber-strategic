@@ -97,6 +97,7 @@ html[data-theme="dark"] .btn.primary{color:#04241f}
 footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px;padding-bottom:8px}
 footer b{color:var(--brand);font-weight:700}
 .tg{color:var(--brand);font-weight:800;text-decoration:none;border-bottom:1px dashed var(--brand);direction:ltr;unicode-bidi:isolate;display:inline-block}
+.dua{margin-top:9px;font-size:13px;font-weight:800;color:var(--brand);background:var(--brandSoft);border-radius:12px;padding:8px 12px;display:inline-block}
 
 /* educational notice */
 .notice{margin:24px 0 0;background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(245,158,11,.05));border:1px solid rgba(245,158,11,.38);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.75}
@@ -386,7 +387,8 @@ function footer(){
       h('div',{style:'margin-bottom:5px;font-size:12px',text:'المحتوى: بنوك أسئلة المقررات'}),
       h('div',{style:'font-size:12.5px'},'إعداد وتنسيق: ',
         h('a',{class:'tg',href:'https://t.me/Abdulluh_X',target:'_blank',rel:'noopener',text:'@Abdulluh_X'}),
-        ' — للتواصل وإرسال الملخصات والجديد')));
+        ' — للتواصل وإرسال الملخصات والجديد'),
+      h('div',{class:'dua',text:'هذه الصفحة مجانية تمامًا، ولا تنسونا من صالح دعواتكم 🤍'})));
 }
 var current='home', rerender=renderHome;
 function scrollTop(){try{window.scrollTo(0,0);}catch(e){}}
