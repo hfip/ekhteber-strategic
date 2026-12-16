@@ -268,6 +268,30 @@ html[data-theme="dark"] .examLeft{color:#04241f}
 .xref svg{width:15px;height:15px;flex:none;margin-top:3px}
 .rvx{margin-top:8px}
 .rvx>button{font-size:13.5px;font-weight:700;color:var(--brand);background:var(--brandSoft);border-radius:10px;padding:6px 12px}
+
+/* top announcement banner */
+.promo{position:relative;overflow:hidden;margin:0 0 16px;border-radius:24px;padding:18px 18px 15px;color:#2a1a00;
+  background:radial-gradient(420px 180px at 88% -20%,rgba(255,255,255,.65),transparent 60%),radial-gradient(320px 180px at 8% 120%,rgba(255,255,255,.35),transparent 60%),linear-gradient(135deg,#fbbf24 0%,#f59e0b 48%,#ea580c 100%);
+  border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 28px rgba(245,158,11,.28),inset 0 1px 0 rgba(255,255,255,.65);
+  animation:promoIn .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes promoIn{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:none}}
+.promo:before{content:"";position:absolute;inset-inline-end:-28px;top:-36px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.18);pointer-events:none}
+.promo:after{content:"🎓";position:absolute;inset-inline-end:14px;top:10px;font-size:52px;opacity:.2;transform:rotate(-12deg);pointer-events:none}
+.promoTop{position:relative;z-index:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.promoBadge{display:inline-flex;align-items:center;gap:5px;background:#2a1a00;color:#ffe9a8;border-radius:999px;padding:3px 11px;font-size:11.5px;font-weight:800;letter-spacing:.2px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.promoBadge b{color:#fff;font-weight:800}
+.promoTerm{background:rgba(255,255,255,.32);border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;color:#3b2400}
+.promoTitle{position:relative;z-index:1;margin:0 0 4px;font-size:20px;line-height:1.35;font-weight:900;color:#241500}
+.promoTxt{position:relative;z-index:1;margin:0;font-size:14px;line-height:1.85;font-weight:600;color:#3a2400}
+.promoTxt b{font-weight:900;color:#1c0f00;background:linear-gradient(transparent 55%,rgba(255,255,255,.55) 55%);padding:0 2px;border-radius:3px}
+.promoActions{position:relative;z-index:1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.promoBtn{display:inline-flex;align-items:center;gap:7px;background:#0f766e;color:#fff;font-weight:800;font-size:13.5px;border-radius:13px;padding:10px 15px;box-shadow:0 6px 14px rgba(15,118,110,.32);transition:transform .12s,filter .2s}
+.promoBtn:hover{filter:brightness(1.08)}
+.promoBtn:active{transform:scale(.97)}
+.promoLink{display:inline-flex;align-items:center;gap:5px;color:#3b2400;font-weight:800;font-size:13px;text-decoration:none;border-bottom:1.5px dashed rgba(59,36,0,.5);padding:6px 2px}
+.promoUrl{position:relative;z-index:1;margin-top:8px;font-size:11.5px;font-weight:700;color:#5a3a00;direction:ltr;text-align:right;opacity:.9;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1px;unicode-bidi:isolate}
+html[data-theme="dark"] .promo{box-shadow:0 12px 34px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.25),inset 0 1px 0 rgba(255,255,255,.55)}
+@media(max-width:380px){.promo{padding:15px 14px 14px;border-radius:20px}.promoTitle{font-size:18px}.promoTxt{font-size:13px}.promo:after{font-size:42px;top:8px;inset-inline-end:10px}.promoUrl{font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -403,6 +427,38 @@ function programHeader(){
       h('span',{class:'phPill',text:totalQ()+' سؤالًا'}),
       h('span',{class:'phPill',text:'بنوك أسئلة المقررات'})));
 }
+
+/* ---------- TOP ANNOUNCEMENT ---------- */
+function copyPageLink(url){
+  function ok(){toast('تم نسخ رابط الصفحة ✅');}
+  function fallback(){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=url;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,url.length);
+      var done=document.execCommand('copy');ta.remove();
+      if(done) ok(); else toast('انسخ الرابط من شريط العنوان');
+    }catch(e){toast('انسخ الرابط من شريط العنوان');}
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok,fallback);}
+  else fallback();
+}
+function promoBanner(){
+  var url='https://hfip.github.io/ekhteber-strategic/';
+  return h('div',{class:'promo',role:'note','aria-label':'تنبيه مهم'},
+    h('div',{class:'promoTop'},
+      h('span',{class:'promoBadge',html:'📌 <b>تنبيه مهم</b>'}),
+      h('span',{class:'promoTerm',text:'للترم القادم'})),
+    h('h3',{class:'promoTitle',text:'نتمنى لكم التوفيق والنجاح 🌿'}),
+    h('p',{class:'promoTxt'},'احفظوا هذا الرابط جيدًا؛ ',
+      h('b',{text:'في الترم القادم ستنزل المواد الجديدة هنا'}),
+      '. وهذه النسخة الحالية ستبقى متاحة في صفحة أرشيف مستقلة لمن سحب ترم أو تأخر، ليرجع إليها وقتما يشاء.'),
+    h('div',{class:'promoActions'},
+      h('button',{class:'promoBtn',onclick:function(){copyPageLink(url);}},'📋 انسخ الرابط واحفظه'),
+      h('a',{class:'promoLink',href:'archive/1448-1/',text:'أرشيف الترم الأول ١٤٤٨هـ'})),
+    h('div',{class:'promoUrl',dir:'ltr',text:'hfip.github.io/ekhteber-strategic'}));
+}
+
 function footer(){
   return h('div',null,
     h('div',{class:'notice'},
@@ -436,6 +492,7 @@ function explainPanel(id,qi,pick){
 function renderHome(){
   current='home'; rerender=renderHome; closeSheet();
   app.innerHTML='';
+  app.appendChild(promoBanner());
   var tq=totalQ();
   var seenAll=DATA.reduce(function(a,s){return a+Object.keys(S.subjects[s.id].seen).length;},0);
   var wrongAll=DATA.reduce(function(a,s){return a+Object.keys(S.subjects[s.id].wrong).length;},0);
