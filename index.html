@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#0f766e">
-<title>اختبر | الاتصال الاستراتيجي — المستوى الخامس</title>
+<title>اختبر | الاتصال الاستراتيجي — المستوى السادس</title>
 <style>
 :root{
   --bg:#f3f6f8; --bg2:#e8eef2; --card:#ffffff; --text:#0f1f2b; --muted:#5b6b78; --line:#dfe6eb;
@@ -292,6 +292,35 @@ html[data-theme="dark"] .examLeft{color:#04241f}
 .promoUrl{position:relative;z-index:1;margin-top:8px;font-size:11.5px;font-weight:700;color:#5a3a00;direction:ltr;text-align:right;opacity:.9;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1px;unicode-bidi:isolate}
 html[data-theme="dark"] .promo{box-shadow:0 12px 34px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.25),inset 0 1px 0 rgba(255,255,255,.55)}
 @media(max-width:380px){.promo{padding:15px 14px 14px;border-radius:20px}.promoTitle{font-size:18px}.promoTxt{font-size:13px}.promo:after{font-size:42px;top:8px;inset-inline-end:10px}.promoUrl{font-size:10.5px}}
+
+/* next term */
+.nextTerm{background:linear-gradient(150deg,rgba(15,118,110,.10),rgba(14,165,233,.06));border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:var(--shadow);margin-top:12px}
+.ntHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ntKicker{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.4px;color:var(--brand);background:var(--brandSoft);border-radius:999px;padding:4px 10px;margin-bottom:6px}
+.ntTitle{margin:0;font-size:19px;font-weight:900;line-height:1.35}
+.ntSub{margin:4px 0 0;color:var(--muted);font-size:12.5px;line-height:1.7}
+.ntBadge{flex:none;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.35);color:var(--accent);font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 11px;white-space:nowrap}
+.ntGrid{display:grid;gap:8px}
+@media(min-width:640px){.ntGrid{grid-template-columns:1fr 1fr}}
+.ntCard{display:flex;align-items:center;gap:10px;background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:11px 12px}
+.ntIcon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:none;color:#fff}
+.ntInfo{flex:1;min-width:0}
+.ntInfo b{display:block;font-size:13.5px;line-height:1.45;font-weight:800}
+.ntInfo span{display:block;font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:1px}
+.ntInfo .ntCode{display:inline;direction:ltr;unicode-bidi:isolate;font-weight:700}
+.ntWait{color:var(--accent)!important;font-weight:700;font-size:10.5px!important;margin-top:2px!important}
+.ntFoot{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--muted)}
+.ntFoot a{color:var(--brand);font-weight:800;text-decoration:none}
+.ntFoot a:hover{text-decoration:underline}
+
+/* archive card */
+.archiveCard{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow);flex-wrap:wrap}
+.acIcon{width:46px;height:46px;border-radius:14px;background:var(--brandSoft);display:grid;place-items:center;font-size:21px;flex:none}
+.acInfo{flex:1;min-width:180px}
+.acInfo h4{margin:0;font-size:15.5px;font-weight:800}
+.acInfo p{margin:2px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+.acBtn{display:inline-flex;align-items:center;gap:6px;background:var(--brandSoft);color:var(--brand);text-decoration:none;font-weight:800;font-size:13px;border-radius:12px;padding:10px 14px;white-space:nowrap}
+.acBtn:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -413,19 +442,26 @@ function topbar(extraRight){
     h('div',{style:'display:flex;gap:8px'},extraRight||null,
       h('button',{class:'iconbtn','aria-label':'تبديل الوضع الليلي',html:S.theme==='dark'?I.sun:I.moon,onclick:function(){S.theme=S.theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',S.theme);save();rerender();}})));
 }
-var LAST_UPDATE='٢ ديسمبر ٢٠٢٦';
+var LAST_UPDATE='١٦ ديسمبر ٢٠٢٦';
+var UPCOMING=[
+  {n:'فنون الدعاية والإقناع',c:'7425627',h:3,ic:'🎨',bg:'linear-gradient(135deg,#c2410c,#fb923c)'},
+  {n:'الاتصال وإدارة الأزمات',c:'7425666',h:3,ic:'🛡️',bg:'linear-gradient(135deg,#b91c1c,#f87171)'},
+  {n:'الاتصال متعدد الوسائط',c:'7425692',h:3,ic:'🎛️',bg:'linear-gradient(135deg,#1d4ed8,#38bdf8)'},
+  {n:'الاتصال التنظيمي',c:'7479116',h:3,ic:'🏢',bg:'linear-gradient(135deg,#0f766e,#14b8a6)'},
+  {n:'تنظيم الحملات الإعلانية',c:'7479118',h:3,ic:'📣',bg:'linear-gradient(135deg,#7c3aed,#c084fc)'}
+];
 function programHeader(){
   return h('div',{class:'programHeader'},
     h('div',{class:'phRow'},
       h('div',null,
-        h('div',{class:'phSpec',text:'جامعة الملك فيصل'}),
+        h('div',{class:'phSpec',text:'كلية الآداب • جامعة الملك فيصل'}),
         h('h2',{class:'phTitle',text:'تخصص الاتصال الاستراتيجي'}),
-        h('div',{class:'phSub',text:'المستوى الخامس • العام الدراسي ١٤٤٨هـ / ٢٠٢٦م'})),
+        h('div',{class:'phSub',text:'المستوى السادس • الترم القادم — العام الدراسي ١٤٤٨هـ'})),
       h('div',{class:'phDate'},h('b',{text:'آخر تحديث'}),LAST_UPDATE)),
     h('div',{class:'phMeta'},
-      h('span',{class:'phPill brand',text:DATA.length+' مواد'}),
-      h('span',{class:'phPill',text:totalQ()+' سؤالًا'}),
-      h('span',{class:'phPill',text:'بنوك أسئلة المقررات'})));
+      h('span',{class:'phPill brand',text:UPCOMING.length+' مواد'}),
+      h('span',{class:'phPill',text:'بانتظار بنوك الأسئلة'}),
+      h('span',{class:'phPill',text:'المستوى السادس'})));
 }
 
 /* ---------- TOP ANNOUNCEMENT ---------- */
@@ -448,15 +484,46 @@ function promoBanner(){
   return h('div',{class:'promo',role:'note','aria-label':'تنبيه مهم'},
     h('div',{class:'promoTop'},
       h('span',{class:'promoBadge',html:'📌 <b>تنبيه مهم</b>'}),
-      h('span',{class:'promoTerm',text:'للترم القادم'})),
+      h('span',{class:'promoTerm',text:'المستوى السادس'})),
     h('h3',{class:'promoTitle',text:'نتمنى لكم التوفيق والنجاح 🌿'}),
-    h('p',{class:'promoTxt'},'احفظوا هذا الرابط جيدًا؛ ',
-      h('b',{text:'في الترم القادم ستنزل المواد الجديدة هنا'}),
-      '. وهذه النسخة الحالية ستبقى متاحة في صفحة أرشيف مستقلة لمن سحب ترم أو تأخر، ليرجع إليها وقتما يشاء.'),
+    h('p',{class:'promoTxt'},'انتهت اختبارات الترم الأول بحمد الله. ',
+      h('b',{text:'مواد المستوى السادس ستنزل هنا'}),
+      ' فور توفر بنوك أسئلتها. ولمن سحب ترمًا أو تأخر، يمكنه الرجوع إلى مواد المستوى الخامس من صفحة الأرشيف.'),
     h('div',{class:'promoActions'},
       h('button',{class:'promoBtn',onclick:function(){copyPageLink(url);}},'📋 انسخ الرابط واحفظه'),
-      h('a',{class:'promoLink',href:'archive/1448-1/',text:'أرشيف الترم الأول ١٤٤٨هـ'})),
+      h('a',{class:'promoLink',href:'archive/1448-1/',text:'أرشيف المستوى الخامس'})),
     h('div',{class:'promoUrl',dir:'ltr',text:'hfip.github.io/ekhteber-strategic'}));
+}
+
+/* ---------- NEXT TERM + ARCHIVE ---------- */
+function nextTermPanel(){
+  var grid=h('div',{class:'ntGrid'});
+  UPCOMING.forEach(function(u){
+    grid.appendChild(h('div',{class:'ntCard'},
+      h('div',{class:'ntIcon',style:'background:'+u.bg,text:u.ic}),
+      h('div',{class:'ntInfo'},
+        h('b',{text:u.n}),
+        h('span',null,u.h+' ساعات • رقم المقرر: ',h('span',{class:'ntCode',text:u.c})),
+        h('span',{class:'ntWait',text:'⏳ بنك الأسئلة لم يتوفر بعد'}))));
+  });
+  return h('div',{class:'nextTerm'},
+    h('div',{class:'ntHead'},
+      h('div',null,
+        h('div',{class:'ntKicker',text:'الترم القادم • المستوى السادس'}),
+        h('h3',{class:'ntTitle',text:'مواد المستوى السادس'}),
+        h('p',{class:'ntSub',text:'نستعد لإضافة بنوك الأسئلة فور توفرها بإذن الله. احفظ الرابط ليصلك كل جديد.'})),
+      h('span',{class:'ntBadge',text:'قريبًا'})),
+    grid,
+    h('div',{class:'ntFoot'},'لديك ملخص أو بنك أسئلة؟ ',
+      h('a',{href:'https://t.me/Abdulluh_X',target:'_blank',rel:'noopener',text:'أرسله عبر تيليجرام @Abdulluh_X'})));
+}
+function archiveCard(){
+  return h('div',{class:'archiveCard'},
+    h('div',{class:'acIcon',text:'📚'}),
+    h('div',{class:'acInfo'},
+      h('h4',{text:'أرشيف المستوى الخامس'}),
+      h('p',{text:DATA.length+' مواد • '+totalQ()+' سؤالًا — مراجعة كاملة لمن سحب ترمًا أو تأخر.'})),
+    h('a',{class:'acBtn',href:'archive/1448-1/',text:'فتح الأرشيف ←'}));
 }
 
 function footer(){
@@ -493,43 +560,19 @@ function renderHome(){
   current='home'; rerender=renderHome; closeSheet();
   app.innerHTML='';
   app.appendChild(promoBanner());
-  var tq=totalQ();
-  var seenAll=DATA.reduce(function(a,s){return a+Object.keys(S.subjects[s.id].seen).length;},0);
-  var wrongAll=DATA.reduce(function(a,s){return a+Object.keys(S.subjects[s.id].wrong).length;},0);
   app.appendChild(topbar());
   app.appendChild(programHeader());
   app.appendChild(h('div',{class:'hero'},
-    h('h2',{text:'أهلاً بك في منصة اختبر 👋'}),
-    h('p',{text:'مراجعة ذكية لمواد تخصص الاتصال الاستراتيجي — المستوى الخامس. أسئلة مستخرجة من بنوك الأسئلة، مع تصحيح فوري وحفظ تلقائي لتقدمك.'}),
+    h('h2',{text:'أهلاً بكم في منصة اختبر 👋'}),
+    h('p',{text:'انتهت اختبارات الترم الأول بحمد الله. نستعد الآن لمواد المستوى السادس، وسنضيف بنوك الأسئلة هنا فور توفرها بإذن الله.'}),
     h('div',{class:'stats'},
-      h('div',{class:'pill'},h('b',{text:String(tq)}),' سؤال في المنصة'),
-      h('div',{class:'pill'},h('b',{text:String(DATA.length)}),' مواد'),
-      h('div',{class:'pill'},'أنجزت ',h('b',{text:P(tq?Math.round(seenAll*100/tq):0)})),
-      wrongAll?h('div',{class:'pill'},h('b',{text:String(wrongAll)}),' سؤال للمراجعة'):null)));
-  app.appendChild(examBtn());
-  app.appendChild(h('div',{class:'sectionTitle'},h('h3',{text:'المواد الدراسية'}),
-    h('button',{class:'linkbtn',text:'السجل والإعدادات',onclick:openSettings})));
-  var grid=h('div',{class:'grid'});
-  DATA.forEach(function(sb,idx){
-    var st=S.subjects[sb.id], p=pctDone(sb), sess=st.session;
-    var wrongN=Object.keys(st.wrong).length;
-    var last=st.history.length?st.history[st.history.length-1]:null;
-    var card=h('div',{class:'card subj',style:'animation-delay:'+(idx*60)+'ms'},
-      h('div',{class:'subjHead'},
-        h('div',{class:'subjIcon',style:'background:'+COLORS[sb.id],html:ICONS[sb.id]}),
-        h('div',null,h('h4',{text:sb.name}),
-          h('div',{class:'meta',text:sb.questions.length+' سؤال • '+Object.keys(sb.chapters).length+' فصل'+(wrongN?' • '+wrongN+' للمراجعة':'')+(last?' • آخر نتيجة '+P(last.pct):'')}))),
-      h('div',null,h('div',{class:'progRow'},h('span',{text:'نسبة الإنجاز'}),h('span',{text:P(p)})),
-        h('div',{class:'prog'},h('i',{style:'width:'+p+'%;background:'+BARC[sb.id]}))),
-      h('div',{class:'btnRow'},
-        h('button',{class:'btn primary',html:I.play+'<span>بدء الاختبار</span>',onclick:function(){openModes(sb.id);}}),
-        h('button',{class:'btn soft',disabled:sess?false:true,html:I.resume+'<span>استكمال</span>',
-          title:sess?'':'لا يوجد اختبار سابق غير مكتمل',onclick:function(){ if(sess) renderQuiz(sb.id); }})),
-      sess?h('div',{class:'meta',style:'font-size:12.5px;color:var(--muted)',text:'اختبار محفوظ: '+modeName(sess)+' — السؤال '+(sess.idx+1)+' من '+sess.ids.length}):null
-    );
-    grid.appendChild(card);
-  });
-  app.appendChild(grid);
+      h('div',{class:'pill'},h('b',{text:String(UPCOMING.length)}),' مواد قادمة'),
+      h('div',{class:'pill'},'المستوى ',h('b',{text:'السادس'})),
+      h('div',{class:'pill'},h('b',{text:'قريبًا'}),' بنوك الأسئلة'))));
+  app.appendChild(nextTermPanel());
+  app.appendChild(h('div',{class:'sectionTitle'},h('h3',{text:'المواد السابقة'}),
+    h('span',{class:'linkbtn',text:'المستوى الخامس'})));
+  app.appendChild(archiveCard());
   if(!canStore) app.appendChild(h('div',{class:'empty',text:'تنبيه: بيئة التشغيل الحالية لا تدعم الحفظ الدائم، سيُحفظ تقدّمك أثناء فتح الصفحة فقط.'}));
   app.appendChild(footer());
 }
